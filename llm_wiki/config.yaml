@@ -1,0 +1,78 @@
+# Confluence connection settings
+confluence:
+  url: "https://your-company.atlassian.net"
+  username: ""          # set via CONFLUENCE_USERNAME env var
+  api_token: ""         # set via CONFLUENCE_API_TOKEN env var
+  # Spaces to scrape (empty = all accessible spaces)
+  spaces: []
+  # Only fetch pages with these labels (empty = no label filter)
+  labels:
+    - llm
+    - machine-learning
+    - ai
+    - deep-learning
+    - neural-network
+    - transformer
+    - nlp
+  # Max pages to fetch per space (0 = unlimited)
+  max_pages_per_space: 0
+  # Page title keywords to include (case-insensitive, empty = include all)
+  title_keywords:
+    - llm
+    - language model
+    - transformer
+    - attention
+    - gpt
+    - bert
+    - embedding
+    - tokenizer
+    - fine-tun
+    - rlhf
+    - neural
+    - training
+    - inference
+    - prompt
+    - rag
+    - retrieval
+    - vector
+    - diffusion
+    - generative
+
+# Wiki output settings
+wiki:
+  output_dir: "wiki_output"
+  title: "Karpathy LLM Wiki"
+  description: "A structured knowledge base of LLM concepts sourced from internal Confluence."
+  # Topic taxonomy - pages are classified into these categories
+  topics:
+    - name: "Foundations"
+      keywords: [neural network, backprop, gradient, activation, loss, optimization, sgd, adam]
+    - name: "Architectures"
+      keywords: [transformer, attention, encoder, decoder, bert, gpt, llama, mistral, architecture, layer]
+    - name: "Training"
+      keywords: [training, pretraining, pre-training, dataset, batch, epoch, learning rate, schedule, warmup]
+    - name: "Fine-Tuning"
+      keywords: [fine-tun, lora, qlora, sft, rlhf, dpo, instruction, alignment, peft, adapter]
+    - name: "Tokenization"
+      keywords: [tokenizer, tokenization, bpe, wordpiece, sentencepiece, vocab, token]
+    - name: "Inference"
+      keywords: [inference, generation, sampling, beam search, temperature, top-p, top-k, quantiz, onnx, triton]
+    - name: "RAG & Retrieval"
+      keywords: [rag, retrieval, vector store, embedding, semantic search, faiss, pinecone, weaviate, chroma]
+    - name: "Prompting"
+      keywords: [prompt, chain-of-thought, few-shot, zero-shot, in-context, instruction, system prompt]
+    - name: "Evaluation"
+      keywords: [eval, benchmark, metric, bleu, rouge, perplexity, human eval, mmlu, hellaswag]
+    - name: "Production & MLOps"
+      keywords: [deploy, serving, mlops, mlflow, monitoring, latency, throughput, scalab, kubernetes, docker]
+
+# Processing options
+processing:
+  # Strip Confluence macros that don't translate to Markdown
+  strip_macros: true
+  # Convert Confluence wiki markup to Markdown
+  convert_to_markdown: true
+  # Extract code blocks and preserve language hints
+  preserve_code_blocks: true
+  # Maximum content length per page (chars, 0 = unlimited)
+  max_content_length: 0

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+.env.*
+wiki_output/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
